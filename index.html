@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>InstaClone — HTML & CSS</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/0b7d1d7e7a.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root{
+      --bg: #fafafa;
+      --card: #ffffff;
+      --muted: #8e8e8e;
+      --accent: #0095f6;
+      --border: #dbdbdb;
+      --shadow: rgba(0,0,0,0.06);
+      --maxwidth: 1100px;
+      --radius: 8px;
+      --glass: rgba(255,255,255,0.8);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    /* Center container */
+    .site {
+      max-width: var(--maxwidth);
+      margin: 28px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Header (fixed-like top bar) */
+    header.topbar{
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap:12px;
+      padding: 12px 8px;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 6px 18px var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand .logo {
+      width:38px;height:38px;border-radius:8px;
+      background: linear-gradient(135deg,#f58529,#dd2a7b,#8134af);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .brand h1{font-size:18px;margin:0;font-weight:600;letter-spacing:0.2px}
+    .search {
+      margin-left:12px;
+      flex:1;
+      max-width:540px;
+    }
+    .search input{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid var(--border);
+      background: transparent;
+    }
+    .top-actions{display:flex;gap:12px;align-items:center}
+    .icon-btn{
+      width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid var(--border);background:var(--card);cursor:pointer;
+    }
+
+    /* Main feed */
+    .feed {
+      background:transparent;
+    }
+
+    /* Stories row */
+    .stories {
+      display:flex;
+      gap:12px;
+      padding:12px;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      overflow:auto;
+      box-shadow: 0 6px 18px var(--shadow);
+      margin-bottom:16px;
+    }
+    .story {
+      min-width:86px;
+      text-align:center;
+      font-size:13px;
+    }
+    .story .ring{
+      width:70px;height:70px;border-radius:50%;
+      padding:3px;background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);
+      display:inline-flex;align-items:center;justify-content:center;
+    }
+    .story img{
+      width:60px;height:60px;border-radius:50%;display:block;border:2px solid #fff;
+    }
+    .story p{margin:8px 0 0;color:var(--muted)}
+
+    /* Post card */
+    .post {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:10px;
+      overflow:hidden;
+      margin-bottom:20px;
+      box-shadow: 0 6px 18px var(--shadow);
+    }
+    .post .post-header{
+      display:flex;align-items:center;gap:12px;padding:12px 14px;
+    }
+    .post .avatar{
+      width:44px;height:44px;border-radius:50%;overflow:hidden;border:1px solid var(--border);
+    }
+    .post .avatar img{width:100%;height:100%;object-fit:cover}
+    .post .meta{flex:1;display:flex;flex-direction:column}
+    .post .meta .name{font-weight:600}
+    .post .meta .sub{font-size:13px;color:var(--muted)}
+    .post .post-img{
+      width:100%;height:420px;background:#eee;display:block;object-fit:cover;
+    }
+
+    /* actions + likes */
+    .post .actions{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+    .action-left{display:flex;gap:12px}
+    .action-left button{background:none;border:none;cursor:pointer;font-size:18px}
+    .likes{font-weight:600;padding:0 14px 12px 14px}
+
+    /* caption / comments */
+    .caption{
+      padding:0 14px 16px 14px;
+      color:#222;
+      font-size:14px;
+    }
+
+    /* Right sidebar */
+    aside.sidebar {
+      position:sticky;
+      top:28px;
+      align-self:start;
+    }
+    .profile {
+      display:flex;gap:12px;align-items:center;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:16px;
+    }
+    .profile img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
+    .profile .info .who{font-weight:700}
+    .profile .info .muted{color:var(--muted);font-size:13px}
+
+    .suggest {
+      padding:12px;background:var(--card);border:1px solid var(--border);border-radius:10px;
+    }
+    .suggest h4{margin:0 0 12px 0;font-size:15px}
+    .suggest .row{display:flex;flex-direction:column;gap:10px}
+    .suggest .item{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .suggest .left{display:flex;gap:10px;align-items:center}
+    .suggest img{width:40px;height:40px;border-radius:6px;object-fit:cover}
+    .suggest .follow{color:var(--accent);font-weight:600;background:none;border:none;cursor:pointer}
+
+    /* responsive */
+    @media (max-width: 980px){
+      .site{grid-template-columns: 1fr; padding:0 12px}
+      aside.sidebar{position:static}
+      .post .post-img{height:320px}
+    }
+
+    /* small styling for inputs/buttons used in captions for demo */
+    .qty{
+      display:inline-block;padding:6px 10px;border-radius:6px;border:1px solid var(--border);
+      width:56px;text-align:center;background:transparent;
+    }
+
+    /* little hover */
+    .post .post:hover{transform:translateY(-2px)}
+    .icon-btn:hover{transform:translateY(-2px)}
+    .icon-btn, button{transition:all .18s ease}
+
+  </style>
+</head>
+<body>
+
+  <div class="site">
+
+    <!-- Header bar -->
+    <header class="topbar" role="banner" aria-label="Top navigation">
+      <div class="brand" aria-hidden="false">
+        <div class="logo">IG</div>
+        <h1>InstaClone</h1>
+      </div>
+
+      <div class="search" role="search">
+        <input aria-label="Search" placeholder="Search" />
+      </div>
+
+      <div class="top-actions" aria-hidden="false">
+        <div class="icon-btn" title="Explore"><i class="fa-solid fa-compass"></i></div>
+        <div class="icon-btn" title="Messages"><i class="fa-regular fa-paper-plane"></i></div>
+        <div class="icon-btn" title="New post"><i class="fa-regular fa-square-plus"></i></div>
+        <div class="icon-btn" title="Activity"><i class="fa-regular fa-heart"></i></div>
+        <div class="icon-btn" title="Profile"><i class="fa-regular fa-circle-user"></i></div>
+      </div>
+    </header>
+
+    <!-- Feed column -->
+    <main class="feed" role="main" aria-label="Feed">
+
+      <!-- Stories -->
+      <div class="stories" aria-label="User stories">
+        <!-- each story -->
+        <div class="story">
+          <div class="ring"><img src="https://images.unsplash.com/photo-1545996124-1b9ad6c2beba?auto=format&fit=crop&w=200&q=60" alt="story-1"></div>
+          <p>alice</p>
+        </div>
+        <div class="story">
+          <div class="ring"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=60" alt="story-2"></div>
+          <p>mike</p>
+        </div>
+        <div class="story">
+          <div class="ring"><img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=200&q=60" alt="story-3"></div>
+          <p>zoe</p>
+        </div>
+        <div class="story">
+          <div class="ring"><img src="https://images.unsplash.com/photo-1545997336-08d2f0b3d6b0?auto=format&fit=crop&w=200&q=60" alt="story-4"></div>
+          <p>sam</p>
+        </div>
+        <div class="story">
+          <div class="ring"><img src="https://images.unsplash.com/photo-1544005315-3b5f2c07fbc6?auto=format&fit=crop&w=200&q=60" alt="story-5"></div>
+          <p>nina</p>
+        </div>
+      </div>
+
+      <!-- Post 1 -->
+      <article class="post" aria-label="Post by Alice">
+        <div class="post-header">
+          <div class="avatar" aria-hidden="true"><img src="https://images.unsplash.com/photo-1545996124-1b9ad6c2beba?auto=format&fit=crop&w=400&q=60" alt="alice avatar"></div>
+          <div class="meta">
+            <div class="name">alice</div>
+            <div class="sub">Santa Monica • 2h</div>
+          </div>
+          <div class="icon-btn" style="width:auto;height:auto;border:none;background:transparent"><i class="fa-solid fa-ellipsis"></i></div>
+        </div>
+
+        <img class="post-img" src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1200&q=80" alt="ocean view">
+
+        <div class="actions">
+          <div class="action-left">
+            <button aria-label="Like"><i class="fa-regular fa-heart"></i></button>
+            <button aria-label="Comment"><i class="fa-regular fa-comment"></i></button>
+            <button aria-label="Share"><i class="fa-regular fa-paper-plane"></i></button>
+          </div>
+          <div class="action-right">
+            <button aria-label="Save"><i class="fa-regular fa-bookmark"></i></button>
+          </div>
+        </div>
+
+        <div class="likes">Liked by <strong>mike</strong> and <strong>120 others</strong></div>
+
+        <div class="caption"><strong>alice</strong> Exploring the sea — what a view! <span style="display:block;color:var(--muted);margin-top:8px">#ocean #sunset</span></div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="post" aria-label="Post by Mike">
+        <div class="post-header">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=60" alt="mike avatar"></div>
+          <div class="meta">
+            <div class="name">mike</div>
+            <div class="sub">Downtown • 1d</div>
+          </div>
+          <div class="icon-btn" style="width:auto;height:auto;border:none;background:transparent"><i class="fa-solid fa-ellipsis"></i></div>
+        </div>
+
+        <img class="post-img" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80" alt="city lights">
+
+        <div class="actions">
+          <div class="action-left">
+            <button aria-label="Like"><i class="fa-regular fa-heart"></i></button>
+            <button aria-label="Comment"><i class="fa-regular fa-comment"></i></button>
+            <button aria-label="Share"><i class="fa-regular fa-paper-plane"></i></button>
+          </div>
+          <div class="action-right">
+            <button aria-label="Save"><i class="fa-regular fa-bookmark"></i></button>
+          </div>
+        </div>
+
+        <div class="likes">Liked by <strong>zoe</strong> and <strong>85 others</strong></div>
+
+        <div class="caption"><strong>mike</strong> Night walks in the city. <span style="display:block;color:var(--muted);margin-top:8px">#night #citylife</span></div>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="post" aria-label="Post by Zoe">
+        <div class="post-header">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=400&q=60" alt="zoe avatar"></div>
+          <div class="meta">
+            <div class="name">zoe</div>
+            <div class="sub">Countryside • 3d</div>
+          </div>
+          <div class="icon-btn" style="width:auto;height:auto;border:none;background:transparent"><i class="fa-solid fa-ellipsis"></i></div>
+        </div>
+
+        <img class="post-img" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80" alt="mountain">
+
+        <div class="actions">
+          <div class="action-left">
+            <button aria-label="Like"><i class="fa-regular fa-heart"></i></button>
+            <button aria-label="Comment"><i class="fa-regular fa-comment"></i></button>
+            <button aria-label="Share"><i class="fa-regular fa-paper-plane"></i></button>
+          </div>
+          <div class="action-right">
+            <button aria-label="Save"><i class="fa-regular fa-bookmark"></i></button>
+          </div>
+        </div>
+
+        <div class="likes">Liked by <strong>alice</strong> and <strong>230 others</strong></div>
+
+        <div class="caption"><strong>zoe</strong> Peaceful mornings in the hills. <span style="display:block;color:var(--muted);margin-top:8px">#hike #nature</span></div>
+      </article>
+
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Sidebar with profile and suggestions">
+      <div class="profile" role="region" aria-labelledby="profile-heading">
+        <img src="https://images.unsplash.com/photo-1545996124-1b9ad6c2beba?auto=format&fit=crop&w=400&q=60" alt="your avatar">
+        <div class="info">
+          <div class="who">you_username</div>
+          <div class="muted">@yourname</div>
+        </div>
+        <div style="margin-left:auto"><button class="follow" style="background:none;border:none;color:var(--accent);font-weight:700">Switch</button></div>
+      </div>
+
+      <div class="suggest" role="region" aria-labelledby="suggest-heading">
+        <h4 id="suggest-heading">Suggestions for you</h4>
+        <div class="row">
+          <div class="item">
+            <div class="left">
+              <img src="https://images.unsplash.com/photo-1544005315-3b5f2c07fbc6?auto=format&fit=crop&w=300&q=60" alt="suggest-1">
+              <div>
+                <div style="font-weight:700">nina</div>
+                <div style="font-size:13px;color:var(--muted)">Suggested for you</div>
+              </div>
+            </div>
+            <button class="follow">Follow</button>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <img src="https://images.unsplash.com/photo-1545997336-08d2f0b3d6b0?auto=format&fit=crop&w=300&q=60" alt="suggest-2">
+              <div>
+                <div style="font-weight:700">sam</div>
+                <div style="font-size:13px;color:var(--muted)">Follows you</div>
+              </div>
+            </div>
+            <button class="follow">Follow</button>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=300&q=60" alt="suggest-3">
+              <div>
+                <div style="font-weight:700">alex</div>
+                <div style="font-size:13px;color:var(--muted)">New account</div>
+              </div>
+            </div>
+            <button class="follow">Follow</button>
+          </div>
+
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+</body>
+</html>
